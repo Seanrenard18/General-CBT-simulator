@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>General CBT Test Simulator - Admin</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(130deg, #dbeafe, #eff6ff 40%, #f8fafc);
+        min-height: 100vh;
+        padding: 24px;
+        color: #0f172a;
+      }
+
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+        padding: 24px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      h1 {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #475569;
+      }
+
+      .message {
+        margin-top: 14px;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .message.success {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .message.error {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      .grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: #1d4ed8;
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: #1e40af;
+      }
+
+      .btn-ghost {
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+
+      .summary {
+        margin-top: 18px;
+        padding: 12px;
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        border-radius: 8px;
+      }
+
+      .summary p {
+        margin-bottom: 6px;
+      }
+
+      @media (max-width: 740px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="loginView" class="card">
+        <h1>Admin Login</h1>
+        <p>Authenticate to activate or update the active exam.</p>
+        <div id="loginMessage" class="message hidden"></div>
+        <form id="loginForm" class="grid">
+          <div class="field field-full">
+            <label for="adminPassword">Admin Password</label>
+            <input
+              id="adminPassword"
+              type="password"
+              placeholder="Enter admin password"
+              required
+            />
+          </div>
+          <div class="field field-full">
+            <button type="submit" class="btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="dashboardView" class="card hidden">
+        <h1>General CBT Test Simulator</h1>
+        <p>Upload questions and activate a course/department exam.</p>
+        <div id="dashboardMessage" class="message hidden"></div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="departmentInput">Department Name</label>
+            <input id="departmentInput" placeholder="e.g. Cybersecurity" />
+          </div>
+          <div class="field">
+            <label for="courseCodeInput">Course Code</label>
+            <input id="courseCodeInput" placeholder="e.g. CYS312" />
+          </div>
+          <div class="field field-full">
+            <label for="courseTitleInput">Course Title</label>
+            <input id="courseTitleInput" placeholder="e.g. Operating System" />
+          </div>
+          <div class="field">
+            <label for="durationInput">Timer (minutes)</label>
+            <input id="durationInput" type="number" min="1" max="480" value="30" />
+          </div>
+          <div class="field">
+            <label for="fileInput">Questions File (.csv, .xlsx, .zip)</label>
+            <input id="fileInput" type="file" accept=".csv,.xlsx,.xls,.zip" />
+          </div>
+          <div class="field field-full">
+            <button id="activateBtn" type="button" class="btn-primary">
+              Start / Update Exam
+            </button>
+          </div>
+          <div class="field field-full">
+            <button id="logoutBtn" type="button" class="btn-ghost">Logout</button>
+          </div>
+        </div>
+
+        <div id="fileSummary" class="summary">
+          <p><strong>Selected file:</strong> none</p>
+        </div>
+
+        <div id="activeSummary" class="summary">
+          <p>Loading active exam metadata...</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

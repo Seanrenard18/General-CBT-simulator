@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Submitted - Operating System (HND 1)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="submitted-page">
+        <div class="success-icon">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle
+              cx="40"
+              cy="40"
+              r="38"
+              fill="#E8F5E9"
+              stroke="#4CAF50"
+              stroke-width="2"
+            />
+            <path
+              d="M25 40L35 50L55 30"
+              stroke="#4CAF50"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <!-- UI copy: use exact required success phrase -->
+        <h1>Test submitted successfully</h1>
+
+        <div class="submitted-message">
+          <!-- UI copy: standardized success message -->
+          <p id="submittedMessage">
+            Your test has been submitted. Thank you for completing the test.
+          </p>
+          <p>
+            Your responses have been recorded and will be reviewed by the
+            instructor.
+          </p>
+        </div>
+
+        <div class="submitted-info">
+          <p>
+            <strong>Please note:</strong> Do not refresh this page or try to
+            resubmit the test.
+          </p>
+        </div>
+
+        <!-- UI copy: button text should read 'Return to Login' -->
+        <a href="index.html" class="btn btn-primary">Return to Login</a>
+      </div>
+    </div>
+
+    <script>
+      // Check if test was ended by lecturer
+      const wasEndedByLecturer =
+        sessionStorage.getItem("examEndedByLecturer") === "true";
+
+      if (wasEndedByLecturer) {
+        const messageEl = document.getElementById("submittedMessage");
+        if (messageEl) {
+          messageEl.textContent =
+            "❌ Test ended by lecturer. Your current answers have been submitted automatically.";
+          messageEl.style.color = "#d32f2f";
+          messageEl.style.fontWeight = "bold";
+        }
+        sessionStorage.removeItem("examEndedByLecturer");
+      }
+
+      // Ensure session is cleared (use correct key "cbt_session_id")
+      sessionStorage.removeItem("cbt_session_id");
+      sessionStorage.removeItem("questions");
+      sessionStorage.removeItem("answers");
+      sessionStorage.removeItem("timeRemaining");
+      sessionStorage.removeItem("examSubmitted");
+    </script>
+  </body>
+</html>

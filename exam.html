@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>General CBT Test Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="messageBox" class="message hidden"></div>
+    <div id="connectionWarning" class="connection-warning hidden">
+      Connection Unstable - Saving Locally
+    </div>
+
+    <div id="exam-app">
+      <div class="test-header">
+        <div class="test-title">
+          <h2 id="examHeaderTitle">General CBT Test Simulator</h2>
+          <p id="examHeaderDept">Loading department...</p>
+        </div>
+        <div class="timer-container">
+          <div class="timer" id="timer">00:00</div>
+        </div>
+      </div>
+
+      <div class="test-container">
+        <div class="question-panel">
+          <div class="question-header">
+            <span id="questionNumber">Question 1 of 1</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="question-content" id="question-content">
+            <h3>Loading question...</h3>
+          </div>
+
+          <div class="navigation-buttons">
+            <button id="prevBtn" class="btn btn-secondary" type="button" disabled>
+              Previous
+            </button>
+            <button id="nextBtn" class="btn btn-secondary" type="button">
+              Next
+            </button>
+          </div>
+        </div>
+
+        <div class="navigator-panel">
+          <div class="question-grid" id="questionGrid"></div>
+          <div class="submit-section">
+            <button id="submitBtn" class="btn btn-success" type="button">
+              Submit Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="exam.js"></script>
+  </body>
+</html>

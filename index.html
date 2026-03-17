@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>General CBT Test Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div id="messageContainer" class="message" style="display: none"></div>
+
+      <div class="start-page">
+        <div class="header">
+          <h1 id="courseHeading">General CBT Test Simulator</h1>
+          <p id="departmentHeading">Computer-Based Test</p>
+        </div>
+
+        <div class="form-card">
+          <h2>Test Registration</h2>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="studentClass">Class</label>
+              <select id="studentClass" name="studentClass" required>
+                <option value="">Select your class</option>
+                <option value="JSS 1">JSS 1</option>
+                <option value="JSS 2">JSS 2</option>
+                <option value="JSS 3">JSS 3</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number</label>
+              <input
+                type="text"
+                id="phoneNumber"
+                name="phoneNumber"
+                placeholder="Enter your phone number"
+                required
+              />
+            </div>
+
+            <div class="test-info">
+              <p>
+                <strong>Exam:</strong>
+                <span id="examName">Loading...</span>
+              </p>
+              <p>
+                <strong>Duration:</strong>
+                <span id="testDuration">Loading...</span>
+              </p>
+              <p>
+                <strong>Total Questions:</strong>
+                <span id="totalQuestions">Loading...</span>
+              </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Start Test</button>
+          </form>
+        </div>
+
+        <div class="footer-text">
+          <p>
+            Please ensure your internet connection is stable before starting.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const messageContainer = document.getElementById("messageContainer");
+
+      function showMessage(message, type = "info") {
+        messageContainer.textContent = message;
+        messageContainer.className = `message message-${type}`;
+        messageContainer.style.display = "block";
+
+        if (type !== "error") {
+          setTimeout(() => {
+            messageContainer.style.display = "none";
+          }, 3500);
+        }
+      }
+
+      function setBranding(course) {
+        const title = course.courseTitle || "General CBT Test Simulator";
+        const department = course.department || "Computer-Based Test";
+        const code = course.courseCode ? ` (${course.courseCode})` : "";
+        const questionCount = Number(course.questionCount || 0);
+        const duration = Number(course.duration || 0);
+
+        document.title = "General CBT Test Simulator";
+        document.getElementById("courseHeading").textContent =
+          `${title}${code}`;
+        document.getElementById("departmentHeading").textContent = department;
+        document.getElementById("examName").textContent = `${title}${code}`;
+        document.getElementById("testDuration").textContent =
+          `${duration || "--"} minutes`;
+        document.getElementById("totalQuestions").textContent =
+          questionCount || "--";
+      }
+
+      async function loadCourseInfo() {
+        try {
+          const data = await CBT.apiCall("/course/info");
+          setBranding(data.course || {});
+        } catch (error) {
+          showMessage(error.message, "error");
+          setBranding({});
+        }
+      }
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const studentClass = document
+          .getElementById("studentClass")
+          .value.trim();
+        const phoneNumber = document.getElementById("phoneNumber").value.trim();
+        const storedToken = localStorage.getItem("cbt_session_token") || "";
+
+        if (!fullName || !studentClass || !phoneNumber) {
+          showMessage("All login fields are required.", "error");
+          return;
+        }
+
+        try {
+          const payload = await CBT.apiCall("/login-validate", "POST", {
+            fullName,
+            studentClass,
+            phoneNumber,
+            sessionToken: storedToken,
+          });
+
+          localStorage.setItem("cbt_session_token", payload.sessionToken);
+          localStorage.setItem("cbt_identifier", payload.student.identifier);
+          localStorage.setItem("cbt_full_name", payload.student.fullName);
+          localStorage.setItem(
+            "cbt_class",
+            payload.student.studentClass || payload.student.department,
+          );
+
+          sessionStorage.setItem(
+            "cbt_time_remaining",
+            String(payload.timeRemaining || 0),
+          );
+          sessionStorage.setItem(
+            "cbt_active_exam",
+            JSON.stringify(payload.activeExam || {}),
+          );
+          sessionStorage.setItem(
+            "cbt_saved_answers",
+            JSON.stringify(payload.lastSavedAnswers || {}),
+          );
+
+          window.location.href = "exam.html";
+        } catch (error) {
+          showMessage(error.message, "error");
+        }
+      });
+
+      loadCourseInfo();
+    </script>
+  </body>
+</html>
